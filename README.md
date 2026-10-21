@@ -1,4 +1,4 @@
-# Open-World Continual Learning (OWCL) for Autonomous Agents
+# Autonomous Driving Continual Learning (Waymo)
 
 A deep learning and MLOps framework integrating **Open-Set Recognition (OSR)** and **Continual Learning (CL)** for autonomous vehicle perception. This system enables vision models to flag unknown obstacles in real-time while adapting to new geographic domains without suffering from catastrophic forgetting.
 
@@ -169,8 +169,8 @@ Packaged via `docker-compose.yml`:
 ### 1. Clone & Setup Environment
 
 ```bash
-git clone https://github.com/Manjarly/Open_World_Continual_Learning_For_Autonomous_Agents.git
-cd Open_World_Continual_Learning_For_Autonomous_Agents
+git clone https://github.com/Manjarly/Autonomous_Driving_Continual_Learning_Waymo.git
+cd Autonomous_Driving_Continual_Learning_Waymo
 
 python -m venv venv
 source venv/bin/activate        # On Windows: venv\Scripts\activate
