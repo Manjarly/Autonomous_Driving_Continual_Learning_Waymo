@@ -183,22 +183,29 @@ pip install -r requirements.txt
 pytest tests/
 ```
 
-### 3. Training & Evaluation Pipeline
+### 3. Reproducible Benchmark & Evaluation Pipeline
+
+> **Artifact & Weight Management:** Large model checkpoints (`*.pt`, `*.onnx`), raw datasets (`data/waymo/`, `data/nuscenes/`), and third-party SDKs (`gcloud/`) are intentionally excluded from Git tracking (see `.gitignore` and `.gitattributes`). Place pretrained YOLOv8 weights locally or pull dataset splits via DVC before running training/evaluation.
 
 ```bash
-# Step 1: Train Baseline Detector on Waymo
+# Step 1: Train Baseline Detector on Waymo (Task A)
 python train_baseline.py --config configs/waymo_config.yaml
 
-# Step 2: Continual Learning with EWC on nuScenes
+# Step 2: Continual Learning with EWC on nuScenes (Task B)
 python train_continual.py --config configs/nuscenes_config.yaml \
                           --checkpoint runs/detect/runs/waymo_baseline/weights/best.pt \
                           --ewc_lambda 0.4
 
-# Step 3: Run Full Metrics Report (Detection + Continual + Open-Set)
+# Step 3: Reproducible Full Evaluation Report (Detection + EWC Retention + Open-Set OOD)
 python run_all_metrics.py --checkpoint runs/detect/runs/continual_ewc/weights/best.pt \
                           --baseline_checkpoint runs/detect/runs/waymo_baseline/weights/best.pt \
                           --output_json metrics_results.json
 ```
+
+#### Reported Evaluation Dimensions (`run_all_metrics.py`)
+1. **Target-Domain Detection (nuScenes):** `mAP50`, `mAP50-95`, precision, and recall.
+2. **Continual Learning Retention (Waymo Task A):** Backward-transfer retention delta comparing the post-EWC checkpoint against `--baseline_checkpoint` (mitigating catastrophic forgetting).
+3. **Open-Set Uncertainty Recognition:** Unknown obstacle flagging rate and uncertainty score distribution (`entropy`, `max_softmax`, `energy`) at the calibrated threshold.
 
 
 ### 4. Local Deployment (API & UI)
